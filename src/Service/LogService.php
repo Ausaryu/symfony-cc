@@ -2,6 +2,7 @@
 
 namespace App\Service;
 
+use App\Entity\Log;
 use App\Repository\LogRepository;
 use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
 
@@ -11,10 +12,12 @@ readonly class LogService
     {
     }
 
+    /** @return array<Log> */
     public function getLogs(mixed $object): array
     {
         $objectId = $this->propertyAccessor->getValue($object, 'id');
-        $objectClass = get_class($object);
+        $objectClass = $object::class;
+
         return $this->logRepository->findBy(['objectId' => $objectId, 'class' => $objectClass], ['createdAt' => 'DESC']);
     }
 }

@@ -1,0 +1,45 @@
+parameters:
+    level: 8
+    paths:
+        - bin/
+        - config/
+        - public/
+        - src/
+        - tests/
+    excludePaths:
+        - tests/bootstrap.php
+        - config/reference.php
+    banned_code:
+        nodes:
+            -
+                type: Expr_FuncCall
+                functions:
+                    - dd
+                    - debug_backtrace
+                    - dump
+                    - exec
+                    - passthru
+                    - phpinfo
+                    - print_r
+                    - proc_open
+                    - shell_exec
+                    - system
+                    - var_dump
+    symfony:
+        consoleApplicationLoader: tests/console-application.php
+        containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml
+    doctrine:
+        literalString: true
+        objectManagerLoader: tests/object-manager.php
+    ignoreErrors:
+        - '#Property .*? type mapping mismatch: property can contain .*?\|null but database expects .*?#'
+    tmpDir: var/
+    treatPhpDocTypesAsCertain: false
+    parallel:
+        processTimeout: 300.0
+    fileExtensions:
+        - php
+    reportUnmatchedIgnoredErrors: false
+includes:
+    - phar://phpstan.phar/conf/bleedingEdge.neon
+

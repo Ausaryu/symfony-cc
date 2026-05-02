@@ -2,7 +2,7 @@
 
 namespace App\Enum;
 
-enum TouhouVersionEnum : string
+enum TouhouVersionEnum: string
 {
     // PC-98 Games
     case TH01 = 'Highly Responsive to Prayers';

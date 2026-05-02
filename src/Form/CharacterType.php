@@ -10,6 +10,7 @@ use Symfony\Component\Form\Extension\Core\Type\EnumType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
+/** @extends AbstractType<CharacterDto> */
 class CharacterType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
@@ -19,12 +20,12 @@ class CharacterType extends AbstractType
             ->add('gameVersion', EnumType::class, [
                 'class' => TouhouVersionEnum::class,
                 'choice_label' => 'value',
-                ])
+            ])
             ->add('versions', CollectionType::class, [
                 'entry_type' => VersionType::class,
                 'allow_add' => true,
                 'allow_delete' => true,
-                ])
+            ])
         ;
     }
 
