@@ -16,6 +16,11 @@
             <td>{{ character.name }}</td>
         </tr>
         <tr>
+            <th>Game version</th>
+            <td>{{ character.gameVersion.value }}</td>
+        </tr>
+
+        <tr>
             <th>Versions</th>
             <td>
                 <ul>
@@ -36,4 +41,47 @@
     <a href="{{ path('app_character_edit', {'id': character.id}) }}">edit</a>
 
     {{ include('character/_delete_form.html.twig') }}
+    <table>
+        <thead>
+        <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Change</th>
+            <th scope="col">Before</th>
+            <th scope="col">After</th>
+            <th scope="col">Created At</th>
+            <th scope="col">Created By</th>
+            <th scope="col">Type</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for log in character|logs %}
+            <tr>
+                <th scope="row">{{ log.id }}</th>
+                {% for key, value in  log.changes %}
+                    {% if loop.first %}
+                    <td>{{ key }}</td>
+                    <td>{{ value.0 }}</td>
+                    <td>{{ value.1 }}</td>
+                    {% endif %}
+                {% endfor %}
+
+
+                <td>{{ log.createdAt|format_datetime }}</td>
+                <td>{{ log.createdBy.email }}</td>
+                <td>{{ log.type.name }}</td>
+            </tr>
+            {% for key, value in  log.changes %}
+                {% if not loop.first %}
+                    <td></td>
+                    <td>{{ key }}</td>
+                    <td>{{ value.0 }}</td>
+                    <td>{{ value.1 }}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                {% endif %}
+            {% endfor %}
+        {% endfor %}
+        </tbody>
+    </table>
 {% endblock %}

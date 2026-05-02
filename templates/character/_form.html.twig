@@ -8,6 +8,7 @@
         {% if form_version %}
             <li>
                 {{ form_row(form_version.name) }}
+                {{ form_row(form.gameVersion) }}
                 {{ form_row(form_version.picture) }},
                 <img src="{{ path('app_picture', { path:version.picture}) }}" alt="pic">
             </li>

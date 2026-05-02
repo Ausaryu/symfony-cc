@@ -38,6 +38,7 @@ class ComposerStaticInit7246353e5bb23c8719402c051dcd5671
         'T' =>
         array (
             'Twig\\Extra\\TwigExtraBundle\\' => 27,
+            'Twig\\Extra\\Intl\\' => 16,
             'Twig\\' => 5,
         ),
         'S' =>
@@ -175,6 +176,10 @@ class ComposerStaticInit7246353e5bb23c8719402c051dcd5671
         'Twig\\Extra\\TwigExtraBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/twig/extra-bundle',
+        ),
+        'Twig\\Extra\\Intl\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/twig/intl-extra',
         ),
         'Twig\\' =>
         array (

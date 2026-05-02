@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Enum\TouhouVersionEnum;
 use App\Repository\CharacterRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -23,6 +24,9 @@ class Character
      */
     #[ORM\OneToMany(targetEntity: Version::class, mappedBy: 'character', cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $versions;
+
+    #[ORM\Column(enumType: TouhouVersionEnum::class)]
+    private ?TouhouVersionEnum $gameVersion = null;
 
     public function __construct()
     {
@@ -72,6 +76,18 @@ class Character
                 $version->setCharacter(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getGameVersion(): ?TouhouVersionEnum
+    {
+        return $this->gameVersion;
+    }
+
+    public function setGameVersion(TouhouVersionEnum $gameVersion): static
+    {
+        $this->gameVersion = $gameVersion;
 
         return $this;
     }

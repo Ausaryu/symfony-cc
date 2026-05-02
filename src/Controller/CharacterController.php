@@ -44,6 +44,7 @@ final class CharacterController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $character = new Character();
             $character->setName($characterDto->name);
+            $character->setGameVersion($characterDto->gameVersion);
             foreach ($characterDto->versions as $versionDto) {
                 $version = new Version();
                 $version->setName($versionDto->name);
@@ -85,6 +86,7 @@ final class CharacterController extends AbstractController
     {
         $characterDto = new CharacterDto();
         $characterDto->name = $character->getName();
+        $characterDto->gameVersion = $character->getGameVersion();
         foreach ($character->getVersions() as $version) {
             $versionDto = new VersionDto();
             $versionDto->id = $version->getId();
@@ -97,6 +99,7 @@ final class CharacterController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $character->setName($characterDto->name);
+            $character->setGameVersion($characterDto->gameVersion);
             $character->getVersions()->clear();
             foreach ($characterDto->versions as $versionDto) {
 

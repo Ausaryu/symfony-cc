@@ -3,8 +3,10 @@
 namespace App\Form;
 
 use App\Dto\CharacterDto;
+use App\Enum\TouhouVersionEnum;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
+use Symfony\Component\Form\Extension\Core\Type\EnumType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -14,6 +16,10 @@ class CharacterType extends AbstractType
     {
         $builder
             ->add('name')
+            ->add('gameVersion', EnumType::class, [
+                'class' => TouhouVersionEnum::class,
+                'choice_label' => 'value',
+                ])
             ->add('versions', CollectionType::class, [
                 'entry_type' => VersionType::class,
                 'allow_add' => true,
