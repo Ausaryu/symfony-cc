@@ -1,0 +1,44 @@
+{{ form_start(form) }}
+    {{ form_row(form.name) }}
+<ul class="versions"
+    data-index="{{ form.versions|length > 0 ? form.versions|last.vars.name + 1 : 0 }}"
+    data-prototype="{{ form_widget(form.versions.vars.prototype)|e('html_attr') }}">
+    {% for version in character.versions %}
+        {% set form_version = form.versions|filter((f)=>f.vars.value.id == version.id)|first %}
+        {% if form_version %}
+            <li>
+                {{ form_row(form_version.name) }}
+                {{ form_row(form_version.picture) }},
+                <img src="{{ path('app_picture', { path:version.picture}) }}" alt="pic">
+            </li>
+        {% endif %}
+    {% endfor %}
+    <button type="button" class="add_item_link" data-collection-holder-class="versions">Add a version</button>
+</ul>
+<button class="btn">{{ button_label|default('Save') }}</button>
+{{ form_end(form) }}
+<script>
+    document
+        .querySelectorAll('.add_item_link')
+        .forEach(btn => {
+            btn.addEventListener("click", addFormToCollection)
+        });
+
+    function addFormToCollection(e) {
+        const collectionHolder = document.querySelector('.' + e.currentTarget.dataset.collectionHolderClass);
+
+        const item = document.createElement('li');
+
+        item.innerHTML = collectionHolder
+            .dataset
+            .prototype
+            .replace(
+                /__name__/g,
+                collectionHolder.dataset.index
+            );
+
+        collectionHolder.appendChild(item);
+
+        collectionHolder.dataset.index++;
+    }
+</script>
